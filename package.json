@@ -1,0 +1,14 @@
+{
+  "name": "zamiec",
+  "version": "1.0.0",
+  "description": "Zamieć – wieloosobowa gra dedukcyjna na telefon (stacja polarna, role, zadania, voice chat)",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test \"test/**/*.test.js\"",
+    "e2e": "node e2e/run.mjs"
+  },
+  "license": "MIT"
+}

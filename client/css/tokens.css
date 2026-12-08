@@ -1,0 +1,131 @@
+/* Wspólne tokeny wyglądu „Zamieć" – noc polarna: granat, lód, zorza, ciepłe światło lamp.
+   Wszystkie arkusze klienta (base.css, game.css, minigames.css) korzystają z tych zmiennych
+   i klas bazowych. Nie definiuj własnych kolorów „z ręki" – dodaj token tutaj. */
+
+:root {
+  /* tła */
+  --bg-0: #060d16;          /* najgłębsze tło (za wszystkim) */
+  --bg-1: #0b1726;          /* tło ekranów */
+  --bg-2: #12243a;          /* panele */
+  --bg-3: #1a3352;          /* panele uniesione / pola */
+  --line: #2a4a6e;          /* obramowania */
+  --line-soft: rgba(159, 216, 255, 0.16);
+
+  /* tekst */
+  --text: #eaf4ff;
+  --text-dim: #9fb6cc;
+  --text-faint: #6c8299;
+
+  /* akcenty */
+  --ice: #9fd8ff;           /* lód – akcent podstawowy */
+  --ice-strong: #5ec8f2;
+  --aurora: #5ef2c0;        /* zorza – sukces / załoga */
+  --amber: #ffb84d;         /* lampy – uwaga / zadania */
+  --danger: #ff5a5f;        /* sabotażyści / zagrożenie */
+  --danger-dark: #a8272c;
+  --gold: #e3b341;          /* samotnicy */
+  --snow: #f4f9ff;
+
+  /* drużyny (zgodne z shared/roles.js → TEAM_INFO) */
+  --team-crew: #5ec8f2;
+  --team-sab: #ff5a5f;
+  --team-neutral: #e3b341;
+
+  /* kształt */
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 22px;
+  --r-pill: 999px;
+  --shadow-1: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-2: 0 10px 30px rgba(0, 0, 0, 0.5);
+  --glow-ice: 0 0 0 1px rgba(159, 216, 255, 0.25), 0 0 18px rgba(94, 200, 242, 0.25);
+
+  /* typografia – tylko fonty systemowe (zero pobierania) */
+  --font: ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --fs-xs: 12px;
+  --fs-sm: 14px;
+  --fs-md: 16px;
+  --fs-lg: 20px;
+  --fs-xl: 28px;
+  --fs-xxl: 40px;
+
+  /* dotyk */
+  --tap: 48px;              /* minimalny rozmiar celu dotykowego */
+
+  /* bezpieczne marginesy (wcięcia ekranu, paski systemowe) */
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+
+  /* warstwy */
+  --z-hud: 10;
+  --z-overlay: 30;          /* mapa, karta roli, zebranie */
+  --z-minigame: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+}
+
+/* ── klasy bazowe ─────────────────────────────────────────────────────────── */
+.btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--tap);
+  padding: 0 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--bg-3);
+  color: var(--text);
+  font: 600 var(--fs-md)/1 var(--font);
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+.btn:active { transform: scale(0.96); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.45; cursor: default; transform: none; }
+.btn:focus-visible { outline: 2px solid var(--ice); outline-offset: 2px; }
+.btn-primary { background: linear-gradient(180deg, #7fdcff, #3fa9dc); border-color: #a9e6ff; color: #052033; }
+.btn-danger { background: linear-gradient(180deg, #ff7a7e, #d93a40); border-color: #ff9a9d; color: #2b0406; }
+.btn-ghost { background: transparent; }
+.btn-sm { min-height: 36px; padding: 0 12px; font-size: var(--fs-sm); border-radius: var(--r-sm); }
+
+.panel {
+  background: linear-gradient(180deg, rgba(26, 51, 82, 0.96), rgba(18, 36, 58, 0.96));
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-2);
+  color: var(--text);
+}
+
+.field {
+  min-height: var(--tap);
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--bg-0);
+  color: var(--text);
+  font: 600 var(--fs-md)/1 var(--font);
+}
+.field:focus { outline: 2px solid var(--ice-strong); outline-offset: 1px; }
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  background: var(--bg-3);
+  color: var(--text-dim);
+  font: 600 var(--fs-xs)/1.4 var(--font);
+}
+
+.team-crew { color: var(--team-crew); }
+.team-sab { color: var(--team-sab); }
+.team-neutral { color: var(--team-neutral); }
